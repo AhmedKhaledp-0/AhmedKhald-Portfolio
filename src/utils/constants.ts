@@ -104,7 +104,7 @@ export const projects = [
   {
     title: "Eyes on Earth",
     description:
-      "A webapp to visualie 25k satellite around the earth with spaccetrackerapi and al the sattlite data with Ai summary ",
+      "Real-time 3D satellite tracking with AI insights.",
     image: eyesOnEarth,
     imgHigh: eyesOnEarthHigh,
     github: "NA",
@@ -121,7 +121,7 @@ export const projects = [
   },
   {
     title: "Habitura",
-    description: "A habit tracking application with a sleek design.",
+    description: "A sleek habit tracker to build and maintain routines.",
     image: habitura,
     imgHigh: habituraHight,
     github: "NA",
@@ -130,7 +130,7 @@ export const projects = [
   },
   {
     title: "Fiscal",
-    description: "A financial management application with advanced features.",
+    description: "A financial management app with tracking features.",
     image: fiscal,
     imgHigh: fiscalHight,
     github: "NA",
@@ -139,7 +139,7 @@ export const projects = [
   },
   {
     title: "PDF Analyze",
-    description: "An AI-powered PDF analysis tool.",
+    description: "An AI-powered tool for PDF analysis and insights.",
     image: pdfAnalyze,
     imgHigh: pdfAnalyzeHight,
     github: "NA",
@@ -148,7 +148,7 @@ export const projects = [
   },
   {
     title: "ToTasky",
-    description: "A task management application with a modern interface.",
+    description: "A modern task manager with a clean, intuitive UI.",
     image: toTasky,
     imgHigh: toTaskyHight,
     github: "https://github.com/AhmedKhaledp-0/task-manager",
@@ -158,7 +158,7 @@ export const projects = [
   },
   {
     title: "NEO_SHERXE",
-    description: "A 3D interactive space exploration application.",
+    description: "Explore 3D space through an interactive experience.",
     image: orreryProject,
     imgHigh: neoHight,
     github: "https://github.com/AhmedKhaledp-0/NEO_SHERXE",
@@ -167,7 +167,7 @@ export const projects = [
   },
   {
     title: "Little Lemon",
-    description: "A website showing menu and reservation features.",
+    description: "A restaurant menu with online reservation system.",
     image: littleLemonProject,
     imgHigh: littleHigh,
     github: "https://github.com/AhmedKhaledp-0/little-lemon",
@@ -176,7 +176,7 @@ export const projects = [
   },
   {
     title: "Manouvers Task",
-    description: "A task management application for maneuvers.",
+    description: "A task manager with data visualization and tracking.",
     image: ManeuversTask,
     imgHigh: manuversHigh,
     github: "https://github.com/AhmedKhaledp-0/Manuvers-Assiment",
@@ -202,7 +202,7 @@ export const projects = [
   // },
   {
     title: "Tasks CountDown",
-    description: "Countdown timer for task management.",
+    description: "A countdown timer for managing project deadlines.",
     image: tasksCountDown,
     imgHigh: countHigh,
     github: "NA",

@@ -12,6 +12,12 @@ const Projects = () => {
     role?: string;
   } | null>(null);
 
+  const [tooltip, setTooltip] = useState<{
+    skills: string[];
+    x: number;
+    y: number;
+  } | null>(null);
+
   const openModal = (project: (typeof projects)[0]) => {
     setModal({
       imgHigh: project.imgHigh,
@@ -44,11 +50,28 @@ const Projects = () => {
     }
   }, [modal]);
 
+  useEffect(() => {
+    if (tooltip) {
+      const handleEsc = (e: KeyboardEvent) => {
+        if (e.key === "Escape") setTooltip(null);
+      };
+      const handleClickOutside = () => setTooltip(null);
+      window.addEventListener("keydown", handleEsc);
+      window.addEventListener("click", handleClickOutside);
+      return () => {
+        window.removeEventListener("keydown", handleEsc);
+        window.removeEventListener("click", handleClickOutside);
+      };
+    }
+  }, [tooltip]);
+
   const handleBackdropClick = (e: React.MouseEvent) => {
     if (e.target === e.currentTarget) {
       closeModal();
     }
   };
+
+  const MAX_VISIBLE_SKILLS = 4;
   return (
     <section
       id="projects"
@@ -71,79 +94,100 @@ const Projects = () => {
         </div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-7xl mx-auto">
           {projects.map((project, index) => (
             <div
               key={index}
-              className="group bg-white/60 dark:bg-zinc-800/60  rounded-3xl overflow-hidden transition-all duration-500 border border-zinc-200/80 dark:border-zinc-700/50 flex flex-col h-full"
+              className="group bg-white dark:bg-zinc-800/60 rounded-2xl overflow-hidden transition-all duration-500 border border-zinc-200 dark:border-zinc-700/50 flex flex-col h-full"
             >
               {/* Image Container */}
-              <div className="h-48 lg:h-56 overflow-hidden bg-zinc-100 dark:bg-zinc-800 flex-shrink-0">
+              <div className="h-56 bg-zinc-100 dark:bg-zinc-800 flex-shrink-0">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 cursor-pointer"
+                  className="w-full h-full object-cover rounded-t-2xl group-hover:scale-105 transition-transform duration-500 cursor-pointer"
                   onClick={() => openModal(project)}
                 />
               </div>
 
               {/* Content */}
-              <div className="p-5 justify-between flex-grow">
+              <div className="p-3 flex flex-col justify-between flex-grow">
                 <div>
-                  <h3 className="text-lg md:text-xl font-bold text-zinc-800 dark:text-zinc-200 mb-2 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors duration-300">
-                    {project.title}
-                  </h3>
+                    <h3 className="text-base md:text-lg font-bold text-zinc-800 dark:text-zinc-200 mb-1.5 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors duration-300">
+                      {project.title}
+                    </h3>
 
-                  {/* Role Badge */}
-                  {project.role && (
-                    <div className="mb-2">
-                      <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">
-                        <FontAwesomeIcon
-                          icon={icons.code}
-                          className="h-3 w-3 mr-1.5"
-                        />
-                        {project.role}
-                      </span>
-                    </div>
-                  )}
-
-                  <p className="text-zinc-600 dark:text-zinc-400 mb-4 leading-relaxed group-hover:text-zinc-700 dark:group-hover:text-zinc-300 transition-colors duration-300">
+                    <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2 leading-relaxed line-clamp-2 group-hover:text-zinc-700 dark:group-hover:text-zinc-300 transition-colors duration-300">
                     {project.description}
                   </p>
 
                   {/* Skills */}
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.skills.map((skill, idx) => (
+                  <div className="flex flex-wrap gap-1.5 mb-2">
+                    {project.skills.slice(0, MAX_VISIBLE_SKILLS).map((skill, idx) => (
                       <span
                         key={idx}
-                        className="bg-zinc-100 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 text-xs font-medium px-3 py-1 rounded-full border border-zinc-200 dark:border-zinc-600 hover:bg-zinc-200 dark:hover:bg-zinc-600 transition-colors duration-200"
+                        className="bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400 text-[11px] font-medium px-2.5 py-0.5 rounded-full border border-zinc-200 dark:border-zinc-600"
                       >
                         {skill}
                       </span>
                     ))}
+                    {project.skills.length > MAX_VISIBLE_SKILLS && (
+                      <span
+                        className="relative bg-zinc-100 dark:bg-zinc-700 text-zinc-500 dark:text-zinc-400 text-[11px] font-medium px-2.5 py-0.5 rounded-full border border-zinc-200 dark:border-zinc-600 cursor-pointer hover:bg-zinc-200 dark:hover:bg-zinc-600 transition-colors"
+                        onMouseEnter={(e) =>
+                          setTooltip({
+                            skills: project.skills.slice(MAX_VISIBLE_SKILLS),
+                            x: e.clientX,
+                            y: e.clientY,
+                          })
+                        }
+                        onMouseMove={(e) =>
+                          setTooltip((prev) =>
+                            prev
+                              ? { ...prev, x: e.clientX, y: e.clientY }
+                              : null
+                          )
+                        }
+                        onMouseLeave={() => setTooltip(null)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setTooltip((prev) =>
+                            prev
+                              ? null
+                              : {
+                                  skills: project.skills.slice(MAX_VISIBLE_SKILLS),
+                                  x: e.clientX,
+                                  y: e.clientY,
+                                }
+                          );
+                        }}
+                      >
+                        +{project.skills.length - MAX_VISIBLE_SKILLS}
+                      </span>
+                    )}
                   </div>
                 </div>
 
                 {/* Actions */}
-                <div className="flex gap-3 items-center justify-between mt-auto">
+                <div className="grid grid-cols-2 gap-2 mt-auto pt-2 border-t border-zinc-200 dark:border-zinc-700/50">
                   {project.github === "NA" ? (
-                    <span className="text-zinc-500 dark:text-zinc-400 italic flex items-center gap-2 text-sm">
+                    <span className="flex items-center justify-center gap-1.5 text-zinc-400 dark:text-zinc-500 text-xs py-1.5 px-3 rounded-full border border-zinc-200 dark:border-zinc-700/30">
                       <FontAwesomeIcon
                         icon={icons.github}
-                        className="h-4 w-4"
+                        className="h-3.5 w-3.5"
                       />
-                      Private Repository
+                      Private
                     </span>
                   ) : (
                     <a
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors duration-300 font-medium"
+                      className="flex items-center justify-center gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 text-xs font-medium py-1.5 px-3 rounded-full border border-zinc-200 dark:border-zinc-600 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
                     >
                       <FontAwesomeIcon
                         icon={icons.github}
-                        className="h-4 w-4"
+                        className="h-3.5 w-3.5"
                       />
                       Code
                     </a>
@@ -153,11 +197,11 @@ const Projects = () => {
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 dark:bg-zinc-200 dark:hover:bg-zinc-300 text-white dark:text-zinc-900 px-3 py-1 rounded-full font-semibold text-sm transition-all duration-300 hover:scale-105"
+                    className="flex items-center justify-center gap-1.5 bg-zinc-800 hover:bg-zinc-700 dark:bg-zinc-200 dark:hover:bg-zinc-300 text-white dark:text-zinc-900 text-xs font-medium py-1.5 px-3 rounded-full transition-colors"
                   >
                     <FontAwesomeIcon
                       icon={icons.externalLink}
-                      className="h-4 w-4"
+                      className="h-3 w-3"
                     />
                     Demo
                   </a>
@@ -167,14 +211,33 @@ const Projects = () => {
           ))}
         </div>
 
+        {/* Skills Tooltip */}
+        {tooltip && (
+          <div
+            className="fixed z-50 pointer-events-none"
+            style={{ left: tooltip.x + 12, top: tooltip.y - 10 }}
+          >
+            <div className="bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl px-3 py-2 shadow-sm">
+              <div className="flex flex-wrap gap-1.5 max-w-[200px]">
+                {tooltip.skills.map((skill, idx) => (
+                  <span
+                    key={idx}
+                    className="bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400 text-[11px] font-medium px-2 py-0.5 rounded-full"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Bottom decoration */}
-        <div className="text-center mt-10">
-          <div className="inline-flex items-center gap-2 text-zinc-500 dark:text-zinc-400">
-            <div className="w-8 h-px bg-zinc-300 dark:bg-zinc-600"></div>
-            <span className="text-sm font-medium">
-              More projects coming soon
-            </span>
-            <div className="w-8 h-px bg-zinc-300 dark:bg-zinc-600"></div>
+        <div className="text-center mt-8">
+          <div className="inline-flex items-center gap-2 text-zinc-400 dark:text-zinc-500">
+            <div className="w-6 h-px bg-zinc-300 dark:bg-zinc-600"></div>
+            <span className="text-xs font-medium">More projects coming</span>
+            <div className="w-6 h-px bg-zinc-300 dark:bg-zinc-600"></div>
           </div>
         </div>
       </div>
@@ -188,10 +251,9 @@ const Projects = () => {
             {/* Close Button */}
             <button
               onClick={closeModal}
-              className="absolute -top-12 right-0 text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-300 transition-colors duration-200 flex items-center gap-2 text-sm font-medium py-2 px-4 rounded-full bg-zinc-50 dark:bg-zinc-700/50"
+              className="absolute -top-10 right-0 text-zinc-400 hover:text-white transition-colors"
             >
-              <FontAwesomeIcon icon={faTimes} className="h-6 w-6" />
-              Close
+              <FontAwesomeIcon icon={faTimes} className="h-5 w-5" />
             </button>
 
             {/* Modal Content */}

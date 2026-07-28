@@ -3,28 +3,17 @@ import { links } from "../../utils/constants";
 
 export const SocialMediaLinks = () => {
   return (
-    <div className="flex justify-center gap-2 flex-wrap">
+    <div className="flex gap-2 flex-wrap items-center justify-center">
       {links.map(({ href, icon, platform }, index) => (
         <a
           key={index}
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative w-12 h-12 bg-white/80 dark:bg-zinc-700/80  rounded-2xl border border-zinc-200/80 dark:border-zinc-600/50 transition-all duration-300 hover:-translate-y-2 hover:scale-110 flex items-center justify-center"
+          className="flex items-center justify-center w-9 h-9 rounded-lg bg-zinc-100 dark:bg-zinc-700 border border-zinc-200 dark:border-zinc-600/50 text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-600 transition-colors"
           aria-label={platform}
         >
-          <FontAwesomeIcon
-            icon={icon}
-            className="h-6 w-6 text-zinc-600 dark:text-zinc-300 group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition-colors duration-300"
-          />
-
-
-
-          {/* Platform tooltip */}
-          <div className="absolute -top-12 left-1/2 transform -translate-x-1/2 bg-zinc-800 dark:bg-zinc-200 text-white dark:text-zinc-800 text-xs font-medium px-3 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
-            {platform}
-            <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-zinc-800 dark:border-t-zinc-200"></div>
-          </div>
+          <FontAwesomeIcon icon={icon} className="h-3.5 w-3.5" />
         </a>
       ))}
     </div>

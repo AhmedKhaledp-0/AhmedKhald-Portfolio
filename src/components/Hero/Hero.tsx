@@ -36,9 +36,9 @@ const Hero = () => {
             </span>
 
             <p className="text-sm md:text-base text-zinc-600 dark:text-zinc-400 mb-6 leading-relaxed max-w-lg lg:max-w-xl">
-              Passionate about creating beautiful, responsive web applications
-              with modern technologies. I specialize in React.js and bring
-              designs to life with clean, efficient code.
+              Frontend developer focused on building responsive web
+              applications with modern technologies. I specialize in React.js
+              and convert designs into clean, efficient code.
             </p>
 
             {/* CTA Buttons */}
@@ -66,7 +66,7 @@ const Hero = () => {
 
           {/* Right Section */}
           <div className="flex-1 max-w-sm lg:max-w-md relative">
-            <div className="relative rounded-2xl border border-zinc-200/80 dark:border-zinc-700/50 overflow-hidden">
+            <div className="relative rounded-2xl border border-zinc-200 dark:border-zinc-700/50 overflow-hidden">
               <img
                 src={myPhoto}
                 alt="Ahmed Khaled photo"
@@ -74,13 +74,13 @@ const Hero = () => {
               />
             </div>
 
-            <div className="absolute top-10 -right-5 w-10 h-10 bg-white/80 dark:bg-zinc-800/80 rounded-full flex items-center justify-center border border-zinc-200/80 dark:border-zinc-700/50 animate-float">
+            <div className="absolute top-10 -right-5 w-10 h-10 bg-white dark:bg-zinc-800/80 rounded-full flex items-center justify-center border border-zinc-200 dark:border-zinc-700/50 animate-float">
               <FontAwesomeIcon
                 icon={icons.code}
                 className="h-4 w-4 text-zinc-600 dark:text-zinc-400"
               />
             </div>
-            <div className="absolute bottom-10 -left-5 w-10 h-10 bg-white/80 dark:bg-zinc-800/80 rounded-full flex items-center justify-center border border-zinc-200/80 dark:border-zinc-700/50 animate-float-delayed">
+            <div className="absolute bottom-10 -left-5 w-10 h-10 bg-white dark:bg-zinc-800/80 rounded-full flex items-center justify-center border border-zinc-200 dark:border-zinc-700/50 animate-float-delayed">
               <FontAwesomeIcon
                 icon={icons.design}
                 className="h-4 w-4 text-zinc-600 dark:text-zinc-400"

@@ -5,8 +5,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#2563eb', // blue-600
-        secondary: '#7c3aed', // violet-600
+        primary: '#2563eb',
+        secondary: '#7c3aed',
       },
       animation: {
         'float': 'float 6s ease-in-out infinite',

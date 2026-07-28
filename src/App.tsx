@@ -7,7 +7,7 @@ const Skills = lazy(() => import("./components/Skills/Skills"));
 const Projects = lazy(() => import("./components/Projects/Projects"));
 const Contact = lazy(() => import("./components/Contact/Contact"));
 const Footer = lazy(() => import("./components/Footer/Footer"));
-const Services = lazy(() => import("./components/Services/Services"));
+
 
 // Loading component
 const LoadingSpinner = () => (
@@ -24,9 +24,6 @@ function App() {
         <Hero />
         <Suspense fallback={<LoadingSpinner />}>
           <Skills />
-        </Suspense>
-        <Suspense fallback={<LoadingSpinner />}>
-          <Services />
         </Suspense>
         <Suspense fallback={<LoadingSpinner />}>
           <Projects />

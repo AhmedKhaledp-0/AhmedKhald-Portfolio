@@ -14,15 +14,13 @@ const ThemeToggle = () => {
   return (
     <button
       onClick={handleToggle}
-      className=" p-2 w-9 h-9 flex justify-center items-center rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all duration-300 hover:scale-105 group"
+      className="p-1.5 w-9 h-9 flex justify-center items-center rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
       aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
     >
-      <div className=" w-5 h-5">
-        <FontAwesomeIcon
-          icon={isDarkMode ? faSun : faMoon}
-          className=" inset-0 h-5 w-5 text-zinc-700 dark:text-zinc-300 transition-all duration-300"
-        />
-      </div>
+      <FontAwesomeIcon
+        icon={isDarkMode ? faSun : faMoon}
+        className="h-5 w-5 text-zinc-700 dark:text-zinc-300"
+      />
     </button>
   );
 };
