@@ -59,7 +59,7 @@ const Contact = () => {
       className="relative py-16 lg:py-24 bg-zinc-50 dark:bg-zinc-900"
     >
       <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
+          <div className="max-w-5xl mx-auto">
           {/* Section Header */}
           <div className="text-center mb-10">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-2">
@@ -77,30 +77,28 @@ const Contact = () => {
           <div className="bg-white dark:bg-zinc-800/60 rounded-2xl border border-zinc-200 dark:border-zinc-700/50 p-3">
             <div className="grid md:grid-cols-3 gap-3 mb-4">
               {contactInfo.map((item, i) => (
-                <div key={i} className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-zinc-100 dark:bg-zinc-700 flex items-center justify-center shrink-0 mt-0.5">
+                <div key={i} className="flex flex-col items-center text-center">
+                  <div className="w-9 h-9 rounded-lg bg-zinc-100 dark:bg-zinc-700 flex items-center justify-center mb-2">
                     <FontAwesomeIcon
                       icon={item.icon}
                       className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400"
                     />
                   </div>
-                  <div>
-                    <p className="text-xs text-zinc-400 dark:text-zinc-500 mb-0.5">
-                      {item.label}
+                  <p className="text-xs text-zinc-400 dark:text-zinc-500 mb-0.5">
+                    {item.label}
+                  </p>
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      className="text-sm text-zinc-700 dark:text-zinc-300 font-medium hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+                    >
+                      {item.value}
+                    </a>
+                  ) : (
+                    <p className="text-sm text-zinc-700 dark:text-zinc-300 font-medium">
+                      {item.value}
                     </p>
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        className="text-sm text-zinc-700 dark:text-zinc-300 font-medium hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
-                      >
-                        {item.value}
-                      </a>
-                    ) : (
-                      <p className="text-sm text-zinc-700 dark:text-zinc-300 font-medium">
-                        {item.value}
-                      </p>
-                    )}
-                  </div>
+                  )}
                 </div>
               ))}
             </div>
