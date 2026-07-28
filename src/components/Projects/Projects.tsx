@@ -52,40 +52,33 @@ const Projects = () => {
   return (
     <section
       id="projects"
-      className="relative py-20 lg:py-32 overflow-hidden bg-gradient-to-br from-zinc-50 via-white to-zinc-100 dark:from-zinc-900 dark:via-zinc-800 dark:to-zinc-900"
+      className="relative py-16 lg:py-24 overflow-hidden bg-zinc-50 dark:bg-zinc-900"
     >
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 bg-white/80 dark:bg-zinc-800/80  rounded-full px-4 py-2 mb-6 shadow-lg">
-            <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
-            <span className="text-sm font-medium text-zinc-600 dark:text-zinc-300">
-              Featured Work
-            </span>
-          </div>
-
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-            <span className="bg-gradient-to-r from-zinc-900 via-zinc-700 to-zinc-800 dark:from-zinc-100 dark:via-zinc-300 dark:to-zinc-200 bg-clip-text text-transparent">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-2">
+            <span className="text-zinc-900 dark:text-zinc-100">
               My
             </span>{" "}
             <span className="text-zinc-700 dark:text-zinc-300">Projects</span>
           </h2>
 
-          <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base text-zinc-600 dark:text-zinc-400 max-w-3xl mx-auto leading-relaxed">
             Showcasing my latest work in web development and interactive
             experiences
           </p>
         </div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-7xl mx-auto">
           {projects.map((project, index) => (
             <div
               key={index}
-              className="group bg-white/60 dark:bg-zinc-800/60  rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 border border-zinc-200/50 dark:border-zinc-700/50 flex flex-col h-full"
+              className="group bg-white/60 dark:bg-zinc-800/60  rounded-3xl overflow-hidden transition-all duration-500 border border-zinc-200/80 dark:border-zinc-700/50 flex flex-col h-full"
             >
               {/* Image Container */}
-              <div className="h-48 lg:h-56 overflow-hidden bg-gradient-to-br from-zinc-100 to-zinc-200 dark:from-zinc-700 dark:to-zinc-800 flex-shrink-0">
+              <div className="h-48 lg:h-56 overflow-hidden bg-zinc-100 dark:bg-zinc-800 flex-shrink-0">
                 <img
                   src={project.image}
                   alt={project.title}
@@ -95,16 +88,16 @@ const Projects = () => {
               </div>
 
               {/* Content */}
-              <div className="p-6 flex flex-col justify-between flex-grow">
+              <div className="p-5 justify-between flex-grow">
                 <div>
-                  <h3 className="text-xl lg:text-2xl font-bold text-zinc-800 dark:text-zinc-200 mb-3 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors duration-300">
+                  <h3 className="text-lg md:text-xl font-bold text-zinc-800 dark:text-zinc-200 mb-2 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors duration-300">
                     {project.title}
                   </h3>
 
                   {/* Role Badge */}
                   {project.role && (
-                    <div className="mb-3">
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 border border-blue-200 dark:border-blue-800">
+                    <div className="mb-2">
+                      <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">
                         <FontAwesomeIcon
                           icon={icons.code}
                           className="h-3 w-3 mr-1.5"
@@ -119,7 +112,7 @@ const Projects = () => {
                   </p>
 
                   {/* Skills */}
-                  <div className="flex flex-wrap gap-2 mb-6">
+                  <div className="flex flex-wrap gap-2 mb-4">
                     {project.skills.map((skill, idx) => (
                       <span
                         key={idx}
@@ -160,7 +153,7 @@ const Projects = () => {
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 bg-gradient-to-r from-zinc-900 to-zinc-700 hover:from-zinc-800 hover:to-zinc-600 dark:from-zinc-100 dark:to-zinc-300 dark:hover:from-zinc-200 dark:hover:to-zinc-400 text-white dark:text-zinc-900 px-4 py-2 rounded-full font-semibold transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl"
+                    className="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 dark:bg-zinc-200 dark:hover:bg-zinc-300 text-white dark:text-zinc-900 px-3 py-1 rounded-full font-semibold text-sm transition-all duration-300 hover:scale-105"
                   >
                     <FontAwesomeIcon
                       icon={icons.externalLink}
@@ -175,13 +168,13 @@ const Projects = () => {
         </div>
 
         {/* Bottom decoration */}
-        <div className="text-center mt-16">
+        <div className="text-center mt-10">
           <div className="inline-flex items-center gap-2 text-zinc-500 dark:text-zinc-400">
-            <div className="w-8 h-px bg-gradient-to-r from-transparent to-zinc-300 dark:to-zinc-600"></div>
+            <div className="w-8 h-px bg-zinc-300 dark:bg-zinc-600"></div>
             <span className="text-sm font-medium">
               More projects coming soon
             </span>
-            <div className="w-8 h-px bg-gradient-to-l from-transparent to-zinc-300 dark:to-zinc-600"></div>
+            <div className="w-8 h-px bg-zinc-300 dark:bg-zinc-600"></div>
           </div>
         </div>
       </div>
@@ -202,7 +195,7 @@ const Projects = () => {
             </button>
 
             {/* Modal Content */}
-            <div className="rounded-2xl overflow-hidden shadow-2xl">
+            <div className="rounded-2xl overflow-hidden">
               {/* Image */}
               <div className="relative min-h-[300px]">
                 <img
@@ -210,15 +203,15 @@ const Projects = () => {
                   alt={modal.title}
                   className="w-full h-auto max-h-[60vh] object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div className="absolute inset-0 bg-black/60"></div>
 
                 <div className="absolute bottom-6 left-6 right-6">
-                  <div className="flex items-center gap-3 mb-0 md:mb-3">
-                    <h3 className="text-xl md:text-4xl font-bold text-white">
+                  <div className="flex items-center gap-3 mb-0 md:mb-2">
+                    <h3 className="text-lg md:text-2xl font-bold text-white">
                       {modal.title}
                     </h3>
                     {modal.role && (
-                      <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-500/80 text-white border border-blue-400/30">
+                      <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-zinc-700/80 text-white border border-zinc-500/30">
                         <FontAwesomeIcon
                           icon={icons.code}
                           className="h-3 w-3 mr-1.5"
@@ -229,7 +222,7 @@ const Projects = () => {
                   </div>
 
                   {/* Description */}
-                  <p className="text-white/90 text-sm md:text-lg leading-relaxed  max-w-2xl">
+                  <p className="text-white/90 text-sm md:text-base leading-relaxed  max-w-2xl">
                     {modal.description}
                   </p>
                 </div>

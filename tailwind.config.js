@@ -11,7 +11,6 @@ export default {
       animation: {
         'float': 'float 6s ease-in-out infinite',
         'float-delayed': 'float-delayed 6s ease-in-out infinite 2s',
-        'gradient': 'gradient 8s ease infinite',
       },
       keyframes: {
         float: {
@@ -21,11 +20,6 @@ export default {
         'float-delayed': {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-15px)' },
-        },
-        gradient: {
-          '0%': { 'background-position': '0% 50%' },
-          '50%': { 'background-position': '100% 50%' },
-          '100%': { 'background-position': '0% 50%' },
         },
       },
     },

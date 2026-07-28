@@ -19,7 +19,7 @@ const Services = () => {
           />
         </svg>
       ),
-      gradient: "from-blue-500 to-purple-600",
+      color: "bg-primary",
     },
     {
       id: 2,
@@ -40,7 +40,7 @@ const Services = () => {
           />
         </svg>
       ),
-      gradient: "from-emerald-500 to-teal-600",
+      color: "bg-emerald-600",
     },
     {
       id: 3,
@@ -61,52 +61,44 @@ const Services = () => {
           />
         </svg>
       ),
-      gradient: "from-orange-500 to-red-500",
+      color: "bg-orange-500",
     },
   ];
 
   return (
     <section
       id="services"
-      className="relative py-20 lg:py-32 overflow-hidden bg-gradient-to-br from-white via-zinc-50 to-zinc-100 dark:from-zinc-900 dark:via-zinc-800 dark:to-zinc-900 "
+      className="relative py-16 lg:py-24 overflow-hidden bg-zinc-50 dark:bg-zinc-900"
     >
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 bg-white/80 dark:bg-zinc-800/80  rounded-full px-4 py-2 mb-6 shadow-lg">
-            <div className="w-2 h-2 bg-purple-500 rounded-full animate-pulse"></div>
-            <span className="text-sm font-medium text-zinc-600 dark:text-zinc-300">
-              What I Offer
-            </span>
-          </div>
-
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-            <span className="bg-gradient-to-r from-zinc-900 via-zinc-700 to-zinc-800 dark:from-zinc-100 dark:via-zinc-300 dark:to-zinc-200 bg-clip-text text-transparent">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3">
+            <span className="text-zinc-900 dark:text-zinc-100">
               My
             </span>{" "}
             <span className="text-zinc-700 dark:text-zinc-300">Services</span>
           </h2>
 
-          <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base text-zinc-600 dark:text-zinc-400 max-w-3xl mx-auto leading-relaxed">
             I provide comprehensive web development services to bring your
             digital vision to life
           </p>
         </div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mx-auto">
           {services.map((service) => (
             <div
               key={service.id}
-              className="group relative bg-white/60 dark:bg-zinc-800/60  rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-zinc-200/50 dark:border-zinc-700/50"
+              className="group relative bg-white/60 dark:bg-zinc-800/60  rounded-3xl p-5 duration-500 hover:-translate-y-2 border border-zinc-200/80 dark:border-zinc-700/50"
             >
-              {/* Hover gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-zinc-100/20 dark:to-zinc-700/20 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
 
               <div className="relative">
                 {/* Icon */}
                 <div
-                  className={`w-16 h-16 mb-6 rounded-2xl bg-gradient-to-br ${service.gradient} p-4 shadow-lg group-hover:shadow-xl transition-all duration-300 group-hover:scale-110`}
+                  className={`w-16 h-16 mb-4 rounded-2xl ${service.color} p-3 duration-300 group-hover:scale-110`}
                 >
                   <div className="w-full h-full flex items-center justify-center text-white">
                     {service.icon}
@@ -114,7 +106,7 @@ const Services = () => {
                 </div>
 
                 {/* Content */}
-                <h3 className="text-xl md:text-2xl font-bold text-zinc-800 dark:text-zinc-200 mb-4 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors duration-300">
+                <h3 className="text-lg md:text-xl font-bold text-zinc-800 dark:text-zinc-200 mb-3 dark:group-hover:text-white transition-colors duration-300">
                   {service.title}
                 </h3>
 
@@ -123,23 +115,20 @@ const Services = () => {
                 </p>
 
                 {/* Decorative element */}
-                <div className="mt-6 w-12 h-1 bg-gradient-to-r from-zinc-300 to-transparent dark:from-zinc-600 group-hover:w-16 transition-all duration-300"></div>
+                <div className="mt-4 bg-zinc-300 dark:bg-zinc-600 group-hover:w-16 transition-all duration-300"></div>
               </div>
 
-              {/* Animated border */}
-              <div
-                className={`absolute inset-0 rounded-3xl border-2 border-transparent bg-gradient-to-r ${service.gradient} opacity-0 group-hover:opacity-20 transition-opacity duration-500`}
-              ></div>
+
             </div>
           ))}
         </div>
 
         {/* Bottom decoration */}
-        <div className="text-center mt-16">
+        <div className="text-center mt-10">
           <div className="inline-flex items-center gap-2 text-zinc-500 dark:text-zinc-400">
-            <div className="w-8 h-px bg-gradient-to-r from-transparent to-zinc-300 dark:to-zinc-600"></div>
+            <div className="w-8 h-px bg-zinc-300 dark:bg-zinc-600"></div>
             <span className="text-sm font-medium">Ready to collaborate</span>
-            <div className="w-8 h-px bg-gradient-to-l from-transparent to-zinc-300 dark:to-zinc-600"></div>
+            <div className="w-8 h-px bg-zinc-300 dark:bg-zinc-600"></div>
           </div>
         </div>
       </div>

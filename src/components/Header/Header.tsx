@@ -53,19 +53,19 @@ const Header = () => {
     <header
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md shadow-lg "
+          ? "bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md"
           : "bg-transparent"
       }`}
     >
       <nav className="container mx-auto px-4 lg:px-6">
-        <div className="flex justify-between items-center h-16 lg:h-20">
+        <div className="flex justify-between items-center h-14 lg:h-16">
           {/* Brand/Name */}
           <a
             href="#home"
-            className="group flex items-center space-x-2 font-bold text-xl lg:text-2xl"
+            className="group flex items-center space-x-2 font-bold text-lg lg:text-xl"
             onClick={closeMenu}
           >
-            <span className="bg-gradient-to-r from-zinc-900 via-zinc-700 to-zinc-800 dark:from-zinc-100 dark:via-zinc-300 dark:to-zinc-200 bg-clip-text text-transparent">
+            <span className="text-zinc-900 dark:text-zinc-100">
               Ahmed
             </span>
             <span className="text-zinc-700 dark:text-zinc-300 group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition-colors">
@@ -75,12 +75,12 @@ const Header = () => {
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-1 lg:space-x-2">
+          <div className="hidden md:flex items-center space-x-1 lg:space-x-1">
             {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className={`relative px-4 py-2 rounded-full font-medium transition-all duration-300 hover:scale-105 ${
+                className={`relative px-3 py-1.5 rounded-full font-medium transition-all duration-300 hover:scale-105 ${
                   activeSection === item.href.slice(1)
                     ? "text-zinc-900 dark:text-zinc-100 bg-zinc-100/80 dark:bg-zinc-800/80"
                     : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-50/50 dark:hover:bg-zinc-800/50"
@@ -88,19 +88,19 @@ const Header = () => {
               >
                 {item.label}
                 {activeSection === item.href.slice(1) && (
-                  <div className="absolute inset-0 bg-gradient-to-r from-zinc-200 to-zinc-300 dark:from-zinc-700 dark:to-zinc-600 rounded-full opacity-20 animate-pulse"></div>
+                  <div className="absolute inset-0 bg-zinc-200 dark:bg-zinc-700 rounded-full opacity-20"></div>
                 )}
               </a>
             ))}
           </div>
 
           {/* Right side - Theme Toggle & Mobile Menu */}
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2">
             <ThemeToggle />
 
             {/* Mobile menu button */}
             <button
-              className="md:hidden p-2 w-10 h-10 flex justify-center items-center rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all duration-300 hover:scale-105"
+              className="md:hidden p-1.5 w-9 h-9 flex justify-center items-center rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all duration-300 hover:scale-105"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label="Toggle menu"
             >
@@ -118,15 +118,15 @@ const Header = () => {
             isMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
           }`}
         >
-          <div className="py-4 space-y-2 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md rounded-2xl mt-4 border border-zinc-200/20 dark:border-zinc-700/20 shadow-xl">
+          <div className="py-3 space-y-1.5 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md rounded-2xl mt-3 border border-zinc-200/50 dark:border-zinc-700/20">
             {navItems.map((item, index) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={closeMenu}
-                className={`block px-6 py-3 rounded-xl mx-3 font-medium transition-all duration-300 hover:scale-105 ${
+                className={`block px-5 py-2 rounded-xl mx-3 font-medium transition-all duration-300 hover:scale-105 ${
                   activeSection === item.href.slice(1)
-                    ? "text-zinc-900 dark:text-zinc-100 bg-zinc-100 dark:bg-zinc-800 shadow-sm"
+                    ? "text-zinc-900 dark:text-zinc-100 bg-zinc-100 dark:bg-zinc-800"
                     : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
                 }`}
                 style={{ animationDelay: `${index * 50}ms` }}

@@ -14,7 +14,7 @@ const ThemeToggle = () => {
   return (
     <button
       onClick={handleToggle}
-      className=" p-3 w-10 h-10 flex justify-center items-center rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all duration-300 hover:scale-105 group shadow-sm"
+      className=" p-2 w-9 h-9 flex justify-center items-center rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all duration-300 hover:scale-105 group"
       aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
     >
       <div className=" w-5 h-5">
