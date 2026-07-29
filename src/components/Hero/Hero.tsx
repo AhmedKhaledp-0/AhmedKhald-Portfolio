@@ -47,7 +47,7 @@ const Hero = () => {
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col justify-center sm:flex-row gap-3">
+            <div className="flex flex-col justify-center sm:flex-row lg:justify-start gap-3">
               <a
                 href="https://ahmed-khaled-portfolio-orcin.vercel.app/AhmedKhaledCV.pdf"
                 download="Ahmed_Khaled_CV.pdf"
