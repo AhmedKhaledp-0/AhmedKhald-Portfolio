@@ -16,7 +16,6 @@ const NowPlayingBadge = () => {
     if (!API_URL) return;
 
     let cancelled = false;
-    let interval: ReturnType<typeof setInterval>;
 
     const fetchNowPlaying = async () => {
       try {
@@ -31,7 +30,7 @@ const NowPlayingBadge = () => {
     };
 
     fetchNowPlaying();
-    interval = setInterval(fetchNowPlaying, 30000);
+    const interval = setInterval(fetchNowPlaying, 30000);
 
     return () => {
       cancelled = true;
@@ -46,7 +45,7 @@ const NowPlayingBadge = () => {
       href={data.songUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-200 dark:border-zinc-700/50 bg-zinc-100/80 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors text-xs"
+      className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-200 dark:border-zinc-700/50 bg-zinc-100/80 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors text-xs"
     >
       {data.albumImageUrl && (
         <img
@@ -55,10 +54,10 @@ const NowPlayingBadge = () => {
           className="w-5 h-5 rounded object-cover"
         />
       )}
-      <span className="font-medium text-zinc-500 dark:text-zinc-400 truncate max-w-[80px] sm:max-w-[120px]">
+      <span className="font-medium text-zinc-600 dark:text-zinc-300 truncate max-w-[80px] sm:max-w-[120px]">
         {data.title}
       </span>
-      <span className="text-zinc-400 dark:text-zinc-500 hidden sm:inline truncate max-w-[80px]">
+      <span className="text-zinc-500 dark:text-zinc-400 hidden sm:inline truncate max-w-[80px]">
         &middot; {data.artist}
       </span>
     </a>

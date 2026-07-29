@@ -168,14 +168,14 @@ const Projects = () => {
                     {project.skills.slice(0, MAX_VISIBLE_SKILLS).map((skill, idx) => (
                       <span
                         key={idx}
-                        className="bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400 text-[11px] font-medium px-2.5 py-0.5 rounded-full border border-zinc-200 dark:border-zinc-600"
+                        className="bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300 text-[11px] font-medium px-2.5 py-0.5 rounded-full border border-zinc-200 dark:border-zinc-600"
                       >
                         {skill}
                       </span>
                     ))}
                     {project.skills.length > MAX_VISIBLE_SKILLS && (
                       <span
-                        className="relative bg-zinc-100 dark:bg-zinc-700 text-zinc-500 dark:text-zinc-400 text-[11px] font-medium px-2.5 py-0.5 rounded-full border border-zinc-200 dark:border-zinc-600 cursor-pointer hover:bg-zinc-200 dark:hover:bg-zinc-600 transition-colors"
+                        className="relative bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300 text-[11px] font-medium px-2.5 py-0.5 rounded-full border border-zinc-200 dark:border-zinc-600 cursor-pointer hover:bg-zinc-200 dark:hover:bg-zinc-600 transition-colors"
                         onMouseEnter={(e) =>
                           setTooltip({
                             skills: project.skills.slice(MAX_VISIBLE_SKILLS),
@@ -213,7 +213,7 @@ const Projects = () => {
                 {/* Actions */}
                 <div className="grid grid-cols-2 gap-2 mt-auto pt-2 border-t border-zinc-200 dark:border-zinc-700/50">
                   {project.github === "NA" ? (
-                    <span className="flex items-center justify-center gap-1.5 text-zinc-400 dark:text-zinc-500 text-xs py-1.5 px-3 rounded-full border border-zinc-200 dark:border-zinc-700/30">
+                    <span className="flex items-center justify-center gap-1.5 text-zinc-500 dark:text-zinc-400 text-xs py-1.5 px-3 rounded-full border border-zinc-200 dark:border-zinc-700/30">
                       <FontAwesomeIcon
                         icon={icons.github}
                         className="h-3.5 w-3.5"
@@ -264,7 +264,7 @@ const Projects = () => {
                 {tooltip.skills.map((skill, idx) => (
                   <span
                     key={idx}
-                    className="bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400 text-[11px] font-medium px-2 py-0.5 rounded-full"
+                    className="bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300 text-[11px] font-medium px-2 py-0.5 rounded-full"
                   >
                     {skill}
                   </span>
@@ -276,7 +276,7 @@ const Projects = () => {
 
         {/* Bottom decoration */}
         <div className="text-center mt-8">
-          <div className="inline-flex items-center gap-2 text-zinc-400 dark:text-zinc-500">
+          <div className="inline-flex items-center gap-2 text-zinc-500 dark:text-zinc-400">
             <div className="w-6 h-px bg-zinc-300 dark:bg-zinc-600"></div>
             <span className="text-xs font-medium">More projects coming</span>
             <div className="w-6 h-px bg-zinc-300 dark:bg-zinc-600"></div>

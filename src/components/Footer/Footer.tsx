@@ -18,7 +18,7 @@ const Footer = () => {
           </button>
 
           <div className="w-full max-w-md pt-4 border-t border-zinc-200 dark:border-zinc-700/50 text-center">
-            <p className="text-sm text-zinc-500 dark:text-zinc-500">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">
               &copy; {new Date().getFullYear()} Ahmed Khaled. All rights reserved.
             </p>
           </div>

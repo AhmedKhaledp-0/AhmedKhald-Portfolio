@@ -27,7 +27,7 @@ const Skills = () => {
               key={i}
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-zinc-200 dark:border-zinc-700/50 bg-zinc-100 dark:bg-zinc-800/40 text-zinc-700 dark:text-zinc-300 text-xs md:text-sm font-medium hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
             >
-              <skill.icon className="w-3.5 h-3.5 md:w-4 md:h-4" />
+              <skill.icon className="w-3.5 h-3.5 md:w-4 md:h-4" aria-hidden="true" />
               {skill.name}
             </span>
           ))}

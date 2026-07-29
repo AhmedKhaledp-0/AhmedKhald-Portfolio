@@ -65,7 +65,7 @@ const Contact = () => {
               </span>{" "}
               <span className="text-zinc-700 dark:text-zinc-300">Touch</span>
             </h2>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">
               Ready to collaborate? Let's discuss your project
             </p>
           </div>
@@ -78,10 +78,10 @@ const Contact = () => {
                   <div className="w-9 h-9 rounded-lg bg-zinc-100 dark:bg-zinc-700 flex items-center justify-center mb-2">
                     <FontAwesomeIcon
                       icon={item.icon}
-                      className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400"
+                      className="h-3.5 w-3.5 text-zinc-600 dark:text-zinc-300"
                     />
                   </div>
-                  <p className="text-xs text-zinc-400 dark:text-zinc-500 mb-0.5">
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-0.5">
                     {item.label}
                   </p>
                   {item.href ? (
@@ -102,14 +102,14 @@ const Contact = () => {
 
             <div className="border-t border-zinc-200 dark:border-zinc-700/50 pt-3 space-y-4">
               <div className="text-center">
-                <p className="text-xs text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-3">
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-3">
                   Connect
                 </p>
                 <SocialMediaLinks />
               </div>
 
               <div className="text-center">
-                <p className="text-xs text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-3">
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-3">
                   Quick Message
                 </p>
                 <div className="flex flex-wrap justify-center gap-2">
@@ -121,7 +121,7 @@ const Contact = () => {
                     >
                       <FontAwesomeIcon
                         icon={method.icon}
-                        className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400"
+                        className="h-3.5 w-3.5 text-zinc-600 dark:text-zinc-300"
                       />
                       {method.name}
                     </button>
