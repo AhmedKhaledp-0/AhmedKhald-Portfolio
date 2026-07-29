@@ -69,13 +69,13 @@ const Hero = () => {
           </div>
 
           {/* Right Section */}
-          <div className="flex-1 max-w-sm lg:max-w-md relative">
+          <div className="flex-1 w-full max-w-sm lg:max-w-md relative">
             <div className="relative rounded-2xl border border-zinc-200 dark:border-zinc-700/50 overflow-hidden">
               <img
                 src={myPhoto}
                 alt="Ahmed Khaled photo"
                 width="400"
-                height="533"
+                height="400"
                 className="w-full h-auto object-cover"
               />
             </div>
