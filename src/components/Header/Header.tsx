@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { icons } from "../../utils/icons";
 import ThemeToggle from "../ThemeToggle/ThemeToggle";
 
 const Header = () => {
@@ -12,7 +12,7 @@ const Header = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
 
-      const sections = ["home", "skills", "projects", "contact"];
+      const sections = ["home", "skills", "life-graph", "projects", "contact"];
       const scrollPosition = window.scrollY + 100;
 
       for (const section of sections) {
@@ -43,6 +43,7 @@ const Header = () => {
   const navItems = [
     { href: "#home", label: "Home" },
     { href: "#skills", label: "Skills" },
+    { href: "#life-graph", label: "Timeline" },
     { href: "#projects", label: "Projects" },
     { href: "#contact", label: "Contact" },
   ];
@@ -71,6 +72,7 @@ const Header = () => {
               <a
                 key={item.href}
                 href={item.href}
+                aria-current={activeSection === item.href.slice(1) ? "page" : undefined}
                 className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
                   activeSection === item.href.slice(1)
                     ? "text-zinc-900 dark:text-zinc-100 bg-zinc-100 dark:bg-zinc-800"
@@ -89,20 +91,23 @@ const Header = () => {
               className="md:hidden p-1.5 w-8 h-8 flex justify-center items-center rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label="Toggle menu"
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
             >
               <FontAwesomeIcon
-                icon={isMenuOpen ? faXmark : faBars}
+                icon={isMenuOpen ? icons.xmark : icons.bars}
                 className="h-4 w-4 text-zinc-700 dark:text-zinc-300"
               />
             </button>
           </div>
         </div>
 
-        <div
-          className={`md:hidden transition-all duration-300 overflow-hidden ${
-            isMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
-          }`}
-        >
+          <div
+            id="mobile-menu"
+            className={`md:hidden transition-all duration-300 overflow-hidden ${
+              isMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+            }`}
+          >
           <div className="py-3 space-y-1.5 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md rounded-2xl mt-3 border border-zinc-200 dark:border-zinc-700/20">
             {navItems.map((item) => (
               <a

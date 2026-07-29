@@ -16,6 +16,8 @@ import {
   faGithub,
   faLinkedin,
   faTwitter,
+  faWhatsapp,
+  faTelegram,
 } from "@fortawesome/free-brands-svg-icons";
 
 export const icons = {
@@ -34,4 +36,6 @@ export const icons = {
   xmark: faXmark,
   arrow: faArrowRight,
   design: faPaintBrush,
+  whatsapp: faWhatsapp,
+  telegram: faTelegram,
 };

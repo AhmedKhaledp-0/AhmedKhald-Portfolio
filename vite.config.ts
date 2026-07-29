@@ -18,7 +18,6 @@ export default defineConfig({
           ],
           reactIcons: ["react-icons/si", "react-icons/fa"],
           ui: ["@reduxjs/toolkit", "react-redux"],
-          utils: ["formik", "yup"],
         },
       },
     },

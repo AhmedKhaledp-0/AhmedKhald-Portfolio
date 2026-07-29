@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ahmed-khaled-portfolio-orcin.vercel.app/sitemap.xml

@@ -1,27 +1,23 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faEnvelope,
-  faPhone,
-  faMapMarkerAlt,
-} from "@fortawesome/free-solid-svg-icons";
-import { faWhatsapp, faTelegram } from "@fortawesome/free-brands-svg-icons";
+import { icons } from "../../utils/icons";
 import { SocialMediaLinks } from "./SocialMediaLinks";
 
 const Contact = () => {
   const contactInfo = [
     {
-      icon: faEnvelope,
+      icon: icons.email,
       label: "Email",
       value: "ahmedkhaled.dev8@gmail.com",
       href: "mailto:ahmedkhaled.dev8@gmail.com",
     },
     {
-      icon: faPhone,
+      icon: icons.phone,
       label: "Phone",
       value: "+201118415230",
+      href: "tel:+201118415230",
     },
     {
-      icon: faMapMarkerAlt,
+      icon: icons.location,
       label: "Location",
       value: "Cairo, Egypt",
     },
@@ -30,7 +26,7 @@ const Contact = () => {
   const instantMethods = [
     {
       name: "WhatsApp",
-      icon: faWhatsapp,
+      icon: icons.whatsapp,
       action: () =>
         window.open(
           "https://wa.me/201118415230?text=Hello%20Ahmed!%20I'd%20like%20to%20discuss%20a%20project%20with%20you.",
@@ -39,12 +35,12 @@ const Contact = () => {
     },
     {
       name: "Telegram",
-      icon: faTelegram,
+      icon: icons.telegram,
       action: () => window.open("https://t.me/ahmedKhaledp_0", "_blank"),
     },
     {
       name: "Email",
-      icon: faEnvelope,
+      icon: icons.email,
       action: () =>
         window.open(
           "mailto:ahmedkhaled8415230@gmail.com?subject=Project%20Inquiry&body=Hello%20Ahmed,%0D%0A%0D%0AI'd%20like%20to%20discuss%20a%20project%20with%20you.",
@@ -56,6 +52,7 @@ const Contact = () => {
   return (
     <section
       id="contact"
+      aria-label="Contact"
       className="relative py-16 lg:py-24 bg-zinc-50 dark:bg-zinc-900"
     >
       <div className="container mx-auto px-4">

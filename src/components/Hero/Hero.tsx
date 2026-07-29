@@ -1,12 +1,12 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { icons } from "../../utils/icons";
 import myPhoto from "../../assets/ahmed.webp";
-import { faLocationDot } from "@fortawesome/free-solid-svg-icons";
 
 const Hero = () => {
   return (
     <section
       id="home"
+      aria-label="Introduction"
       className="relative min-h-screen flex items-center overflow-hidden bg-zinc-50 dark:bg-zinc-900 pt-14 lg:pt-16"
     >
       <div className="container mx-auto px-4 relative z-10">
@@ -31,7 +31,7 @@ const Hero = () => {
             </h2>
 
             <span className="inline-flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-500 mb-5">
-              <FontAwesomeIcon icon={faLocationDot} className="h-3 w-3" />
+              <FontAwesomeIcon icon={icons.location} className="h-3 w-3" />
               Cairo, Egypt
             </span>
 
@@ -47,7 +47,6 @@ const Hero = () => {
                 href="https://ahmed-khaled-portfolio-orcin.vercel.app/AhmedKhaledCV.pdf"
                 download="Ahmed_Khaled_CV.pdf"
                 target="_blank"
-                content="application/pdf"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-300 dark:border-zinc-600 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-sm font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
               >
                 <FontAwesomeIcon icon={icons.download} className="h-4 w-4" />
@@ -70,6 +69,8 @@ const Hero = () => {
               <img
                 src={myPhoto}
                 alt="Ahmed Khaled photo"
+                width="400"
+                height="533"
                 className="w-full h-auto object-cover"
               />
             </div>

@@ -273,7 +273,7 @@ const LifeGraph = () => {
   };
 
   return (
-    <section id="life-graph" className="relative py-10 lg:py-16 overflow-hidden bg-zinc-50 dark:bg-zinc-900">
+    <section id="life-graph" aria-label="Life timeline" className="relative py-10 lg:py-16 overflow-hidden bg-zinc-50 dark:bg-zinc-900">
       <div className="container mx-auto px-4">
         <div className="text-center mb-4">
           <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-2">

@@ -16,39 +16,7 @@
   --radius-window: 32px;
 }
 
-/* Hero Section Animations */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
-}
-
-@keyframes float-delayed {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-15px);
-  }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-float-delayed {
-  animation: float-delayed 6s ease-in-out infinite 2s;
-}
-
 /* Smooth scroll behavior */
 html {
   scroll-behavior: smooth;
-}
-
-/* Dark mode transitions */
-* {
-  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
 }

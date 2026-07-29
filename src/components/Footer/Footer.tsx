@@ -4,7 +4,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative bg-zinc-50 dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-700/50">
+    <footer aria-label="Footer" className="relative bg-zinc-50 dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-700/50">
       <div className="container mx-auto px-4 py-8">
         <div className="flex flex-col items-center space-y-4">
           <button

@@ -183,23 +183,6 @@ export const projects = [
     demo: "https://manuvers-assiment.vercel.app/",
     skills: ["React", "TypeScript", "Tailwind CSS", "ChartJS"],
   },
-
-  // {
-  //   title: "Tasks Progress",
-  //   description: "Track and visualize task progress efficiently.",
-  //   image: tasksProgress,
-  //   github: "NA",
-  //   demo: "https://timeline-rose.vercel.app/",
-  //   skills: ["React", "TypeScript", "Tailwind CSS", "CSS"],
-  // },
-  // {
-  //   title: "DEPI Project Manager",
-  //   description: "Project management tool for DEPI initiatives.",
-  //   image: DEPIProjectManager,
-  //   github: "NA",
-  //   demo: "https://task-depi-project.vercel.app/",
-  //   skills: ["React", "TypeScript", "Tailwind CSS", "supabase"],
-  // },
   {
     title: "Tasks CountDown",
     description: "A countdown timer for managing project deadlines.",

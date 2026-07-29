@@ -6,6 +6,7 @@ const Skills = () => {
   return (
     <section
       id="skills"
+      aria-label="Skills"
       className="relative py-16 lg:py-24 overflow-hidden bg-zinc-50 dark:bg-zinc-900"
     >
       <div className="container mx-auto px-4 relative z-10">

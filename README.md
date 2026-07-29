@@ -10,11 +10,19 @@ Welcome to my portfolio! I am Ahmed Khaled, a passionate Frontend Developer with
 - 🌟 Proficient in **HTML**, **CSS**, **JavaScript**, and **React**
 - 🖌️ Skilled in **UI/UX Design** and 3D Graphics with **Three.js**
 - 🌱 Currently exploring advanced React and backend integration
+---
+
+## ⏳ Life Timeline
+
+A Git-style interactive timeline visualizing my life journey — from birth through education, volunteering, career, and military service. Built as an SVG graph with branching paths similar to version control history.
+
+- **Branches:** Main (Life), IEEE Activities, Frontend Career, Military Service
+- **Commits:** Key milestones with dates, descriptions, and tags
+- **Interaction:** Hover over commits for details; scrollable on mobile
 
 ---
 
 ## 🔧 Skills
-
 ### Frontend
 - **HTML5**, **CSS3**, **JavaScript**
 - **React.js**

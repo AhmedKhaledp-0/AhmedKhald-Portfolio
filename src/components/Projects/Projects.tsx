@@ -1,8 +1,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { icons } from "../../utils/icons";
 import { projects } from "../../utils/constants";
-import { useEffect, useState } from "react";
-import { faTimes } from "@fortawesome/free-solid-svg-icons";
+import { useEffect, useRef, useState } from "react";
 
 const Projects = () => {
   const [modal, setModal] = useState<{
@@ -71,10 +70,51 @@ const Projects = () => {
     }
   };
 
+  const modalRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!modal) return;
+    const prevFocus = document.activeElement as HTMLElement | null;
+    const timer = setTimeout(() => {
+      modalRef.current?.focus();
+    }, 0);
+
+    const handleTab = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return;
+      const modalEl = modalRef.current;
+      if (!modalEl) return;
+      const focusable = modalEl.querySelectorAll<HTMLElement>(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.addEventListener("keydown", handleTab);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("keydown", handleTab);
+      prevFocus?.focus();
+    };
+  }, [modal]);
+
   const MAX_VISIBLE_SKILLS = 4;
   return (
     <section
       id="projects"
+      aria-label="Projects"
       className="relative py-16 lg:py-24 overflow-hidden bg-zinc-50 dark:bg-zinc-900"
     >
       <div className="container mx-auto px-4 relative z-10">
@@ -105,6 +145,8 @@ const Projects = () => {
                 <img
                   src={project.image}
                   alt={project.title}
+                  width="400"
+                  height="224"
                   className="w-full h-full object-cover rounded-t-2xl group-hover:scale-105 transition-transform duration-500 cursor-pointer"
                   onClick={() => openModal(project)}
                 />
@@ -244,6 +286,11 @@ const Projects = () => {
       {/* Image Modal */}
       {modal && (
         <div
+          ref={modalRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Project image preview"
+          tabIndex={-1}
           className="fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-4"
           onClick={handleBackdropClick}
         >
@@ -253,7 +300,7 @@ const Projects = () => {
               onClick={closeModal}
               className="absolute -top-10 right-0 text-zinc-400 hover:text-white transition-colors"
             >
-              <FontAwesomeIcon icon={faTimes} className="h-5 w-5" />
+              <FontAwesomeIcon icon={icons.xmark} className="h-5 w-5" />
             </button>
 
             {/* Modal Content */}
@@ -263,6 +310,8 @@ const Projects = () => {
                 <img
                   src={modal.imgHigh}
                   alt={modal.title}
+                  width="800"
+                  height="450"
                   className="w-full h-auto max-h-[60vh] object-cover"
                 />
                 <div className="absolute inset-0 bg-black/60"></div>
