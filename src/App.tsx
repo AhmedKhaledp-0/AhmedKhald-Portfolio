@@ -5,6 +5,7 @@ import Hero from "./components/Hero/Hero";
 
 // Lazy load heavy components
 const Skills = lazy(() => import("./components/Skills/Skills"));
+const GitHubStats = lazy(() => import("./components/GitHubStats/GitHubStats"));
 const LifeGraph = lazy(() => import("./components/LifeGraph/LifeGraph"));
 const Projects = lazy(() => import("./components/Projects/Projects"));
 const Contact = lazy(() => import("./components/Contact/Contact"));
@@ -52,6 +53,9 @@ function App() {
           </Suspense>
           <Suspense fallback={<LoadingSpinner />}>
             <Projects />
+          </Suspense>
+          <Suspense fallback={<LoadingSpinner />}>
+            <GitHubStats />
           </Suspense>
           <Suspense fallback={<LoadingSpinner />}>
             <Contact />

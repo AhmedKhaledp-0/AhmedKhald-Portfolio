@@ -11,6 +11,9 @@ import {
   faXmark,
   faArrowRight,
   faPaintBrush,
+  faStar,
+  faUsers,
+  faUserPlus,
 } from "@fortawesome/free-solid-svg-icons";
 import {
   faGithub,
@@ -18,6 +21,7 @@ import {
   faTwitter,
   faWhatsapp,
   faTelegram,
+  faSpotify,
 } from "@fortawesome/free-brands-svg-icons";
 
 export const icons = {
@@ -38,4 +42,8 @@ export const icons = {
   design: faPaintBrush,
   whatsapp: faWhatsapp,
   telegram: faTelegram,
+  star: faStar,
+  users: faUsers,
+  userPlus: faUserPlus,
+  spotify: faSpotify,
 };

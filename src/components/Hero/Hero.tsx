@@ -1,6 +1,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { icons } from "../../utils/icons";
 import myPhoto from "../../assets/ahmed.webp";
+import NowPlayingBadge from "../NowPlayingBadge/NowPlayingBadge";
 
 const Hero = () => {
   return (
@@ -30,10 +31,14 @@ const Hero = () => {
               </span>
             </h2>
 
-            <span className="inline-flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-500 mb-5">
+            <span className="inline-flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-500 mb-2">
               <FontAwesomeIcon icon={icons.location} className="h-3 w-3" />
               Cairo, Egypt
             </span>
+
+            <div className="flex justify-center lg:justify-start mb-5">
+              <NowPlayingBadge />
+            </div>
 
             <p className="text-sm md:text-base text-zinc-600 dark:text-zinc-400 mb-6 leading-relaxed max-w-lg lg:max-w-xl">
               Frontend developer focused on building responsive web

@@ -46,13 +46,13 @@ const BRANCHES: BranchDatum[] = [
     mergeCommit: null,
     commits: [
       { id: "born", title: "Born", date: "2004-03-22", description: "Started my journey in Egypt.", tags: ["life"] },
-      { id: "primary", title: "Started Primary School", date: "2009-09-15", description: "Beginning of primary education (6 years).", tags: ["education"] },
-      { id: "prep", title: "Started Preparatory School", date: "2015-09-15", description: "Transition to preparatory education (3 years).", tags: ["education"] },
-      { id: "secondary", title: "Started Secondary School", date: "2018-09-15", description: "Beginning of secondary education (3 years).", tags: ["education"] },
-      { id: "college", title: "Started College", date: "2021-09-20", description: "Joined the Faculty of Navigation Science and Space Technology (5 years).", tags: ["education", "university"] },
-      { id: "ieee-conclusion", title: "IEEE Conclusion", date: "2025-11-15", description: "Concluded my active involvement in IEEE activities.", tags: ["volunteering", "ieee"] },
-      { id: "graduation", title: "Graduation", date: "2026-07-12", description: "Completed bachelor's degree in Navigation Science and Space Technology.", tags: ["achievement", "education"] },
-      { id: "military-journey", title: "Military Journey", date: "2026-08-01", description: "Started mandatory military journey after college.", tags: ["service"] },
+      { id: "primary", title: "Went to Primary School", date: "2009-09-15", description: "Beginning of primary education (6 years).", tags: ["education"] },
+      { id: "prep", title: "Moved to Prep School", date: "2015-09-15", description: "Transition to preparatory education (3 years).", tags: ["education"] },
+      { id: "secondary", title: "Hit Secondary School", date: "2018-09-15", description: "Beginning of secondary education (3 years).", tags: ["education"] },
+      { id: "college", title: "Started Uni", date: "2021-09-20", description: "Joined the Faculty of Navigation Science and Space Technology (5 years).", tags: ["education", "university"] },
+      { id: "ieee-conclusion", title: "Wrapped up IEEE", date: "2025-11-15", description: "Concluded my active involvement in IEEE activities.", tags: ["volunteering", "ieee"] },
+      { id: "graduation", title: "Finally Graduated", date: "2026-07-12", description: "Completed bachelor's degree in Navigation Science and Space Technology.", tags: ["achievement", "education"] },
+      { id: "military-journey", title: "Military Time", date: "2026-08-01", description: "Started mandatory military journey after college.", tags: ["service"] },
     ],
   },
   {
@@ -63,9 +63,9 @@ const BRANCHES: BranchDatum[] = [
     startCommit: "college",
     mergeCommit: "ieee-conclusion",
     commits: [
-      { id: "ieee-BNS Structure Member", title: "ieee-BNS Structure Member", date: "2022-10-10", description: "Became an active IEEE student member.", tags: ["volunteering", "ieee"] },
-      { id: "ieee-BNS Advanced Structure Member", title: "ieee-BNS Advanced Structure Member", date: "2023-11-01", description: "Promoted to advanced instructor role.", tags: ["teaching", "leadership"] },
-      { id: "ieee-BNS Head of Frontend Committee", title: "ieee-BNS Head of Frontend Committee", date: "2024-12-20", description: "Led the frontend committee and managed technical activities.", tags: ["leadership", "management"] },
+      { id: "ieee-BNS Structure Member", title: "Joined IEEE", date: "2022-10-10", description: "Became a mechanical structure member in the IEEE BNS chapter.", tags: ["volunteering", "ieee"] },
+      { id: "ieee-BNS Advanced Structure Member", title: "Advanced Mechanical Structure Member", date: "2023-11-01", description: "Promoted to advanced mechanical structure member role.", tags: ["teaching", "leadership"] },
+      { id: "ieee-BNS Head of Frontend Committee", title: "Became Frontend Lead at IEEE", date: "2024-12-20", description: "Led the frontend committee and managed technical activities.", tags: ["leadership", "management"] },
     ],
   },
   {
@@ -76,9 +76,9 @@ const BRANCHES: BranchDatum[] = [
     startCommit: "college",
     mergeCommit: null,
     commits: [
-      { id: "work-start", title: "Started Remote Frontend Work", date: "2024-12-01", description: "Began working remotely as a frontend developer.", tags: ["career", "work"] },
-      { id: "work-platform", title: "Completed Learning Platform UI", date: "2025-05-01", description: "Finished redesigning the learning platform frontend.", tags: ["project"] },
-      { id: "work-end", title: "Finished First Job", date: "2025-06-30", description: "Successfully completed the remote contract.", tags: ["career", "achievement"] },
+      { id: "work-start", title: "Got First Dev Gig", date: "2024-12-01", description: "Began working remotely as a frontend developer.", tags: ["career", "work"] },
+      { id: "work-platform", title: "Shipped Learning Platform", date: "2025-05-01", description: "Finished redesigning the learning platform frontend.", tags: ["project"] },
+      { id: "work-end", title: "Wrapped First Gig", date: "2025-06-30", description: "Successfully completed the remote contract.", tags: ["career", "achievement"] },
     ],
   },
   {
@@ -89,7 +89,7 @@ const BRANCHES: BranchDatum[] = [
     startCommit: "military-journey",
     mergeCommit: null,
     commits: [
-      { id: "military-start", title: "Started Military Journey", date: "2026-08-01", description: "Lets see How this works.", tags: ["service"] },
+      { id: "military-start", title: "Reporting for Duty", date: "2026-08-01", description: "Lets see How this works.", tags: ["service"] },
     ],
   }
 ];

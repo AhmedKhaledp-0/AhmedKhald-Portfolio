@@ -12,7 +12,7 @@ const Header = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
 
-      const sections = ["home", "skills", "life-graph", "projects", "contact"];
+      const sections = ["home", "skills", "life-graph", "projects", "github", "contact"];
       const scrollPosition = window.scrollY + 100;
 
       for (const section of sections) {
