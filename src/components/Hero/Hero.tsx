@@ -76,6 +76,7 @@ const Hero = () => {
                 alt="Ahmed Khaled photo"
                 width="400"
                 height="400"
+                fetchPriority="high"
                 className="w-full h-auto object-cover"
               />
             </div>
