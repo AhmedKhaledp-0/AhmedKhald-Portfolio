@@ -57,7 +57,7 @@ const NowPlayingBadge = () => {
       <span className="font-medium text-zinc-600 dark:text-zinc-300 truncate max-w-[80px] sm:max-w-[120px]">
         {data.title}
       </span>
-      <span className="text-zinc-500 dark:text-zinc-400 hidden sm:inline truncate max-w-[80px]">
+      <span className="text-zinc-600 dark:text-zinc-400 hidden sm:inline truncate max-w-[80px]">
         &middot; {data.artist}
       </span>
     </a>

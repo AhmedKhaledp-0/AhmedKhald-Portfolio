@@ -1,21 +1,30 @@
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+@import "tailwindcss";
 
-html {
-  background: #fafafa; 
+@theme {
+  --color-primary: #2563eb;
+  --color-secondary: #7c3aed;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-delayed: float-delayed 6s ease-in-out infinite 2s;
 }
 
-html.dark{
-  background: #18181b;
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
 }
 
 html {
+  background: #fafafa;
   scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
 }
 
-html {
-  scroll-padding-top: 4rem;
+html.dark {
+  background: #18181b;
 }
 
 * {
@@ -26,12 +35,12 @@ html {
 img {
   content-visibility: auto;
 }
-@media (max-width: 768px) {
-  *{
-    scroll-behavior: none;
 
+@media (max-width: 768px) {
+  * {
+    scroll-behavior: auto;
   }
-  body{
+  body {
     -webkit-overflow-scrolling: touch;
   }
 }
