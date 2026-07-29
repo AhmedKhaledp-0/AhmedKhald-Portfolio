@@ -36,7 +36,7 @@ const Hero = () => {
               Cairo, Egypt
             </span>
 
-            <div className="flex justify-center lg:justify-start mb-5">
+            <div className="flex justify-center lg:justify-start items-center h-8 mb-5">
               <NowPlayingBadge />
             </div>
 
