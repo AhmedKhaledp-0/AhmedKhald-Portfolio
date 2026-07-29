@@ -3,11 +3,11 @@
 @import "tailwindcss/utilities";
 
 html {
-  background: #ffffff; 
+  background: #fafafa; 
 }
 
 html.dark{
-  background: #111;
+  background: #18181b;
 }
 
 html {

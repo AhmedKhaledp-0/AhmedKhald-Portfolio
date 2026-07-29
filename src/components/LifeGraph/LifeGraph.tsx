@@ -100,7 +100,7 @@ const Y_STEP = 70;
 const X_STEP = 70;
 const RADIUS = 6;
 const LABEL_OFFSET_X = 14;
-const FO_WIDTH = 520;
+const FO_WIDTH = 340;
 
 function mockHash(id: string): string {
   let hash = 0;
@@ -210,7 +210,7 @@ function processData(): ProcessedData {
   });
 
   // viewBox bounding box
-  const pad = 80;
+  const pad = 50;
   let minX = Infinity, maxX = -Infinity;
   let minY = Infinity, maxY = -Infinity;
   flat.forEach((c) => {
@@ -276,7 +276,7 @@ const LifeGraph = () => {
     <section id="life-graph" className="relative py-10 lg:py-16 overflow-hidden bg-zinc-50 dark:bg-zinc-900">
       <div className="container mx-auto px-4">
         <div className="text-center mb-4">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-2">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-2">
             <span className="text-zinc-900 dark:text-zinc-100">My Life</span>{" "}
             <span className="text-zinc-700 dark:text-zinc-300">Timeline</span>
           </h2>
@@ -293,7 +293,7 @@ const LifeGraph = () => {
             viewBox={viewBox}
             preserveAspectRatio="xMidYMid meet"
             className="w-full h-auto"
-            style={{ minWidth: "700px", display: "block" }}
+            style={{ display: "block" }}
           >
             {branches.map((branch) => (
               <path
