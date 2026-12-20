@@ -1,3 +1,5 @@
+import "dotenv/config";
+
 const API_BASE = "https://ws.audioscrobbler.com/2.0";
 
 async function fetchTop(method, username, apiKey, limit = 10, period = "7day") {
