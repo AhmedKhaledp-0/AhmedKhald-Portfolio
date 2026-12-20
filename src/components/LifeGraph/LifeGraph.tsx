@@ -91,7 +91,7 @@ const BRANCHES: BranchDatum[] = [
     commits: [
       { id: "military-start", title: "Reporting for Duty", date: "2026-08-01", description: "Lets see How this works.", tags: ["service"] },
       { id: "military-training-start", title: "Training Phase", date: "2026-10-11", description: "Undergoing basic military training.", tags: ["service", "training"] },
-      { id: "military-training-end", title: "Training Complete", date: "2027-12-16", description: "Successfully completed basic military training.", tags: ["service", "achievement"] },
+      { id: "military-training-end", title: "Training Complete", date: "2026-12-16", description: "Successfully completed basic military training.", tags: ["service", "achievement"] },
     ],
   }
 ];
